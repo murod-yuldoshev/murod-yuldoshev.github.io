@@ -152,10 +152,10 @@
     }
 
     .avatar-wrapper {
-      width: 136px;
-      height: 136px;
+      width: 140px;
+      height: 160px;
       margin: 0 auto 24px;
-      border-radius: 50%;
+      border-radius: 14px;
       overflow: hidden;
       border: 1px solid var(--border-color);
       background-color: #f9fafb;
@@ -500,10 +500,9 @@
         <ul class="nav-links">
           <li><a href="#research-interests" data-i18n="navResearch">Ilmiy yönalişlar</a></li>
           <li><a href="#publications" data-i18n="navPublications">Tadqiqotlar</a></li>
+          <li><a href="#notes" data-i18n="navNotes">Qaydlar</a></li>
           <li><a href="#education" data-i18n="navEducation">Ta’lim</a></li>
           <li><a href="#experience" data-i18n="navExperience">Mehnat faoliyati</a></li>
-          <!-- Qaydlar bo'limi faollashtirilganda quyidagi qator izohdan chiqariladi: -->
-          <!-- <li><a href="#notes" data-i18n="navNotes">Qaydlar</a></li> -->
         </ul>
         <button id="lang-btn" type="button" class="lang-toggle" aria-label="Switch language to English">EN</button>
       </div>
@@ -529,7 +528,8 @@
 
       <div class="profile-bio">
         <p data-i18n="bio">
-          ŞARQ Universitetida matbuot kotibi va media menejer sifatida faoliyat yuritaman. Ilmiy tadqiqotlarim marketing, raqamli iqtisodiyot va AI yönalişlariga qaratilgan.
+          ŞARQ Universitetida matbuot kotibi va media menejer sifatida faoliyat yuritaman. 
+Ilmiy tadqiqotlarim marketing, raqamli iqtisodiyot va AI yönalişlariga qaratilgan.
         </p>
       </div>
 
@@ -578,11 +578,32 @@
       </article>
     </section>
 
+    <!-- Notes / Short Essays -->
+    <section id="notes">
+      <h2 data-i18n="secNotes">Qaydlar va qisqa maqolalar</h2>
+      <div class="notes-list">
+
+        <!-- Keyingi qayd/maqola qo'shish uchun quyidagi <details class="note-item">...</details> blokidan nusxa oling -->
+        <details class="note-item">
+          <summary>
+            <span class="note-title" data-i18n="note1Title">Ilmiy qaydlar va qisqa mulohazalar şabloni</span>
+            <span class="note-date" data-i18n="note1Date">Dekabr 2026</span>
+          </summary>
+          <div class="note-body">
+            <p data-i18n="note1Body">
+              Bu bölimda marketing, raqamli iqtisodiyot va AI reklamalar böyiça qisqa tahliliy qaydlarni joylashtiriş mumkin. Yangi qayd qo‘şiç uçun ushbu blokdan nusxa olib, sarlavha, sana va matnni o‘zgartiriş kifoya.
+            </p>
+          </div>
+        </details>
+
+      </div>
+    </section>
+
     <!-- Education -->
     <section id="education">
       <h2 data-i18n="secEducation">Ta’lim</h2>
       <p class="edu-summary" data-i18n="eduSummary">
-        Ma’lumoti — oliy; mutaxassisligi — iqtisodçi.
+        Ma’lumoti - oliy; mutaxassisligi - iqtisodçi.
       </p>
       <div class="entry-list">
         <div class="entry-item">
@@ -625,29 +646,6 @@
       </div>
     </section>
 
-    <!--
-    ========================================================================
-    QISQA MAQOLALAR VA QAYDLAR (NOTES) BO'LIMI SHABLONI
-    Birinchi maqola/post yozganingizda yuqori va pastdagi izoh belgilarini olib tashlang:
-    ========================================================================
-    <section id="notes">
-      <h2 data-i18n="secNotes">Qisqa maqolalar va qaydlar</h2>
-      <div class="notes-list">
-
-        <details class="note-item">
-          <summary>
-            <span class="note-title">Maqola yoki qayd sarlavhasi</span>
-            <span class="note-date">Dekabr 2026</span>
-          </summary>
-          <div class="note-body">
-            <p>Bu yerga qisqa ilmiy mulohaza, konferensiya taassuroti yoki maqola matnini yozasiz.</p>
-          </div>
-        </details>
-
-      </div>
-    </section>
-    -->
-
   </main>
 
   <!-- Footer -->
@@ -664,9 +662,9 @@
         brandName: "Murodjon Yuldoshev",
         navResearch: "Research",
         navPublications: "Publications",
+        navNotes: "Notes",
         navEducation: "Education",
         navExperience: "Experience",
-        navNotes: "Notes",
         fullName: "Murodjon Yuldoshev",
         affiliation: "<strong>M.A. Student in Economics</strong>, Asia International University<br><strong>Press Secretary &amp; Media Manager</strong>, SHARQ University",
         bio: "Press Secretary and Media Manager at SHARQ University. My research focuses on marketing, digital economy, and AI.",
@@ -683,8 +681,12 @@
         paperStatus: "In Progress",
         abstractLabel: "Abstract",
         paperAbstract: "This ongoing study investigates consumer perceptions and behavioral responses toward AI-generated advertising content compared to human-created advertising, examining the roles of perceived authenticity and consumer trust in shaping attitudes and purchase intentions.",
+        secNotes: "Notes & Short Essays",
+        note1Title: "Research notes and short reflections template",
+        note1Date: "December 2026",
+        note1Body: "Use this section to publish concise analytical notes on marketing, the digital economy, and AI advertising. Duplicate this note block whenever you add a new entry.",
         secEducation: "Education",
-        eduSummary: "Higher education; specialization — economist.",
+        eduSummary: "Higher education; specialization - economist.",
         edu1Period: "Master’s Degree",
         edu1School: "Asia International University",
         edu1Degree: "Economics (by Sectors and Industries)",
@@ -698,8 +700,7 @@
         exp2Period: "Previous",
         exp2Org: "Press Service of the Navoi City Administration",
         exp2Role: "Assistant to the Press Secretary",
-        secNotes: "Notes & Short Essays",
-        footerCopy: "© 2026 Murodjon Yo‘ldoshev",
+        footerCopy: "© 2026 Murodjon Yuldoshev",
         footerUpdated: "Last updated: December 2026"
       }
     };
