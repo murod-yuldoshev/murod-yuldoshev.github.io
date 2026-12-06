@@ -528,8 +528,7 @@
 
       <div class="profile-bio">
         <p data-i18n="bio">
-          ŞARQ Universitetida matbuot kotibi va media menejer sifatida faoliyat yuritaman. 
-Ilmiy tadqiqotlarim marketing, raqamli iqtisodiyot va AI yönalişlariga qaratilgan.
+          ŞARQ Universitetida matbuot kotibi va media menejer sifatida faoliyat yuritaman. Ilmiy tadqiqotlarim marketing, raqamli iqtisodiyot va AI yönalişlariga qaratilgan.
         </p>
       </div>
 
@@ -583,15 +582,29 @@ Ilmiy tadqiqotlarim marketing, raqamli iqtisodiyot va AI yönalişlariga qaratil
       <h2 data-i18n="secNotes">Qaydlar va qisqa maqolalar</h2>
       <div class="notes-list">
 
-        <!-- Keyingi qayd/maqola qo'shish uchun quyidagi <details class="note-item">...</details> blokidan nusxa oling -->
-        <details class="note-item">
+        <details class="note-item" open>
           <summary>
-            <span class="note-title" data-i18n="note1Title">Ilmiy qaydlar va qisqa mulohazalar şabloni</span>
+            <span class="note-title" data-i18n="note1Title">Nazorat har doim ham rivojlanişga olib kelmaydi: muvozanatni topiş muhim</span>
             <span class="note-date" data-i18n="note1Date">Dekabr 2026</span>
           </summary>
           <div class="note-body">
-            <p data-i18n="note1Body">
-              Bu bölimda marketing, raqamli iqtisodiyot va AI reklamalar böyiça qisqa tahliliy qaydlarni joylashtiriş mumkin. Yangi qayd qo‘şiç uçun ushbu blokdan nusxa olib, sarlavha, sana va matnni o‘zgartiriş kifoya.
+            <p data-i18n="note1P1">
+              Qaysi soha ustidan nazorat kuçaysa, aynan öşa soha erkin harakat qiliş imkoniyatidan mahrum böladi. Turli yönalişlar böyiça alohida vazirliklarning mavjudligi ham baʼzan bu sohalarning rivojlanişini çeklab, “kislorod şilangi” qisilganidek taʼsir qiladi.
+            </p>
+            <p data-i18n="note1P2">
+              Misol uçun, maktablarda öquvçilarning davomati va intizomini nazorat qiliş uçun Milliy gvardiya xodimlari biriktirildi. Natijada, taʼlim jarayonining asosiy eʼtibori bolalarga sifatli bilim berişga emas, balki davomat, maktab formasi, soç turmagi va intizomiy çoralarga qaratildi. Xuddi şunday, oliygohlarda ham kredit-modul tizimi joriy etilişi bilan taʼlim sifatiga emas, balki davomat, forma, soç-soqol va taşqi tartib-qoidalarga haddan taşqari eʼtibor berila boşlandi. Bu esa tizimni rivojlantirişdan köra, nazoratni kuçaytirişga, taʼlim sifatini esa pasaytirişga xizmat qilib qoldi.
+            </p>
+            <p data-i18n="note1P3">
+              Şuningdek, haydovçilarning tezligini nazorat qiliş ham "davlat nazorati"ga ötib, radarlar va qoidabuzarlarni aniqlovçi kameralar avval tartibni saqlaşga xizmat qilgan bölsa, hozirda asosan jarima yoziş mexanizmiga aylanib bormoqda.
+            </p>
+            <p data-i18n="note1P4">
+              Davlat barça sohalarni birdek nazorat qila olmaydi, çunki bu tizim murakkabligi va resurslarning çeklanganligi bilan boğliq. Şu sababli, aynan davlat nazoratidagi sohalarning rivojlanişi qiyinlaşişi tabiiy holatga aylanadi.
+            </p>
+            <p data-i18n="note1P5">
+              Xususiy sektorning rivojlanişi esa, aksinça, nazoratning kamayişi bilan boğliq. Erkin raqobat, innovatsiyalar va bozor talabiga moslaşiş imkoniyati aynan xususiy taşabbuskorlik orqali yuzaga çiqadi. Şu bois, strategik ahamiyatga ega bölgan bir-ikki asosiy sohani nazoratda uşlab, qolgan sektorlarni erkinlikka çiqariş muhim.
+            </p>
+            <p data-i18n="note1P6">
+              Ayni paytda mamlakatimizda bosqiçma-bosqiç islohotlar amalga oşirilmoqda. Maqsad – iqtisodiyotning strategik tarmoqlarini nazorat qiliş bilan birga, boşqa sohalarda tadbirkorlik va innovatsiyalar uçun erkin muhit yaratiş.
             </p>
           </div>
         </details>
@@ -603,7 +616,7 @@ Ilmiy tadqiqotlarim marketing, raqamli iqtisodiyot va AI yönalişlariga qaratil
     <section id="education">
       <h2 data-i18n="secEducation">Ta’lim</h2>
       <p class="edu-summary" data-i18n="eduSummary">
-        Ma’lumoti - oliy; mutaxassisligi - iqtisodçi.
+        Ma’lumoti — oliy; mutaxassisligi — iqtisodçi.
       </p>
       <div class="entry-list">
         <div class="entry-item">
@@ -658,7 +671,7 @@ Ilmiy tadqiqotlarim marketing, raqamli iqtisodiyot va AI yönalişlariga qaratil
     const translations = {
       en: {
         pageTitle: "Murodjon Yuldoshev — M.A. Student in Economics & Researcher",
-        pageDesc: "Academic webpage of Murodjon Yo‘ldoshev, M.A. Student in Economics at Asia International University and Press Secretary / Media Manager at SHARQ University.",
+        pageDesc: "Academic webpage of Murodjon Yuldoshev, M.A. Student in Economics at Asia International University and Press Secretary / Media Manager at SHARQ University.",
         brandName: "Murodjon Yuldoshev",
         navResearch: "Research",
         navPublications: "Publications",
@@ -677,14 +690,19 @@ Ilmiy tadqiqotlarim marketing, raqamli iqtisodiyot va AI yönalişlariga qaratil
         secPublications: "Research & Publications",
         groupWorking: "Working Papers & Ongoing Research",
         paperTitle: "Consumer Responses to AI-Generated and Human-Created Advertising: The Role of Authenticity and Trust",
-        paperAuthor: "Murodjon Yo‘ldoshev",
+        paperAuthor: "Murodjon Yuldoshev",
         paperStatus: "In Progress",
         abstractLabel: "Abstract",
         paperAbstract: "This ongoing study investigates consumer perceptions and behavioral responses toward AI-generated advertising content compared to human-created advertising, examining the roles of perceived authenticity and consumer trust in shaping attitudes and purchase intentions.",
         secNotes: "Notes & Short Essays",
-        note1Title: "Research notes and short reflections template",
+        note1Title: "Control Does Not Always Bring Development: Finding the Right Balance",
         note1Date: "December 2026",
-        note1Body: "Use this section to publish concise analytical notes on marketing, the digital economy, and AI advertising. Duplicate this note block whenever you add a new entry.",
+        note1P1: "Whenever control over a sector tightens, that very field loses room for free movement. Separate ministries across many directions can sometimes constrain development, acting much like a pinched oxygen line.",
+        note1P2: "For example, National Guard personnel were assigned to monitor student attendance and discipline in schools. As a result, attention in education shifted away from quality instruction toward attendance, school uniform, hairstyle, and disciplinary measures. Similarly, with the credit-module system in higher education, excessive focus has often fallen on attendance, dress code, grooming, and outward rules rather than educational quality—strengthening oversight while weighing down quality.",
+        note1P3: "Likewise, speed enforcement has become heavily centralized through state control, where speed cameras and violation detectors—once aimed primarily at order—increasingly function as penalty-collection mechanisms.",
+        note1P4: "The state cannot equally micromanage every sector due to system complexity and limited resources, making slower development in tightly controlled areas a natural consequence.",
+        note1P5: "Private-sector growth, by contrast, is tied to lighter control. Competition, innovation, and adaptation to market demand emerge through private initiative, which is why keeping a few core strategic sectors under oversight while opening others up matters.",
+        note1P6: "Gradual reforms are underway to pair oversight of strategic economic sectors with a freer environment for entrepreneurship and innovation elsewhere.",
         secEducation: "Education",
         eduSummary: "Higher education; specialization - economist.",
         edu1Period: "Master’s Degree",
