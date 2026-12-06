@@ -1,0 +1,774 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title id="page-title">Murodjon Yöldoşev — Iqtisodiyot magistri va tadqiqotçi</title>
+  <meta id="page-desc" name="description" content="Murodjon Yöldoşevning şaxsiy akademik veb-sayti. Osiyo Xalqaro Universiteti magistranti, ŞARQ Universiteti matbuot kotibi va media menejeri. Ilmiy yönalişlar: marketing, raqamli iqtisodiyot va AI.">
+  <meta name="author" content="Murodjon Yöldoşev">
+
+  <!-- Open Graph / Academic Sharing Metadata -->
+  <meta property="og:title" content="Murodjon Yöldoşev — Akademik veb-sayt">
+  <meta property="og:description" content="Iqtisodiyot yönalişi magistranti | Marketing, raqamli iqtisodiyot va AI tadqiqotlari.">
+  <meta property="og:type" content="website">
+
+  <!-- Google Fonts: Newsreader (Classic Serif) & Inter (Clean Sans-Serif) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,500;0,6..72,600;1,6..72,400&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --bg-color: #ffffff;
+      --text-primary: #111827;
+      --text-body: #374151;
+      --text-muted: #6b7280;
+      --accent-color: #1b365d;
+      --accent-hover: #0f2342;
+      --border-color: #e5e7eb;
+      --badge-bg: #f3f4f6;
+      --font-serif: 'Newsreader', Georgia, 'Times New Roman', serif;
+      --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      --max-width: 760px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background-color: var(--bg-color);
+      color: var(--text-body);
+      font-family: var(--font-sans);
+      font-size: 16px;
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a {
+      color: var(--accent-color);
+      text-decoration: none;
+      transition: color 0.15s ease;
+    }
+
+    a:hover {
+      color: var(--accent-hover);
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+
+    /* Top Minimal Navigation */
+    .site-nav {
+      border-bottom: 1px solid var(--border-color);
+      background-color: rgba(255, 255, 255, 0.96);
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+
+    .nav-container {
+      max-width: var(--max-width);
+      margin: 0 auto;
+      padding: 16px 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .nav-brand {
+      font-family: var(--font-serif);
+      font-size: 18px;
+      font-weight: 600;
+      color: var(--text-primary);
+      white-space: nowrap;
+    }
+
+    .nav-brand:hover {
+      text-decoration: none;
+    }
+
+    .nav-right {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 20px;
+    }
+
+    .nav-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 18px;
+      list-style: none;
+      font-size: 14px;
+      font-weight: 500;
+    }
+
+    .nav-links a {
+      color: var(--text-muted);
+    }
+
+    .nav-links a:hover {
+      color: var(--text-primary);
+      text-decoration: none;
+    }
+
+    .lang-toggle {
+      background: var(--bg-color);
+      border: 1px solid var(--border-color);
+      color: var(--accent-color);
+      font-family: var(--font-sans);
+      font-size: 12.5px;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 4px;
+      cursor: pointer;
+      transition: background-color 0.15s ease, border-color 0.15s ease;
+    }
+
+    .lang-toggle:hover {
+      background-color: var(--badge-bg);
+      border-color: #cbd5e1;
+    }
+
+    /* Main Academic Container */
+    .container {
+      max-width: var(--max-width);
+      margin: 0 auto;
+      padding: 56px 24px 72px;
+    }
+
+    /* Variant A: Centered Academic Profile Header */
+    .profile-header {
+      text-align: center;
+      padding-bottom: 44px;
+      border-bottom: 1px solid var(--border-color);
+    }
+
+    .avatar-wrapper {
+      width: 136px;
+      height: 136px;
+      margin: 0 auto 24px;
+      border-radius: 50%;
+      overflow: hidden;
+      border: 1px solid var(--border-color);
+      background-color: #f9fafb;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .avatar-wrapper img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center top;
+      display: block;
+    }
+
+    .avatar-fallback {
+      font-family: var(--font-serif);
+      font-size: 32px;
+      font-weight: 600;
+      color: var(--accent-color);
+      letter-spacing: 0.04em;
+    }
+
+    .profile-header h1 {
+      font-family: var(--font-serif);
+      font-size: 34px;
+      font-weight: 600;
+      color: var(--text-primary);
+      line-height: 1.2;
+      margin-bottom: 10px;
+      letter-spacing: -0.01em;
+    }
+
+    .profile-affiliation {
+      font-size: 15px;
+      color: var(--text-muted);
+      margin-bottom: 20px;
+      line-height: 1.55;
+    }
+
+    .profile-affiliation strong {
+      color: var(--text-body);
+      font-weight: 500;
+    }
+
+    .profile-bio {
+      max-width: 540px;
+      margin: 0 auto 24px;
+      text-align: center;
+      font-size: 15.5px;
+      line-height: 1.65;
+      color: var(--text-body);
+    }
+
+    .academic-links {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 10px 18px;
+      font-size: 14px;
+      font-weight: 500;
+    }
+
+    .academic-links span.sep {
+      color: #d1d5db;
+      user-select: none;
+    }
+
+    /* Sections */
+    section {
+      padding: 40px 0;
+      border-bottom: 1px solid var(--border-color);
+    }
+
+    section:last-of-type {
+      border-bottom: none;
+    }
+
+    h2 {
+      font-family: var(--font-serif);
+      font-size: 23px;
+      font-weight: 600;
+      color: var(--text-primary);
+      margin-bottom: 20px;
+      letter-spacing: -0.01em;
+    }
+
+    h3 {
+      font-family: var(--font-sans);
+      font-size: 16px;
+      font-weight: 600;
+      color: var(--text-primary);
+      line-height: 1.45;
+    }
+
+    /* Research Interests Grid */
+    .interests-list {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px 28px;
+      padding-left: 18px;
+    }
+
+    .interests-list li {
+      color: var(--text-body);
+      font-size: 15.5px;
+    }
+
+    /* Publications & Research */
+    .research-group-label {
+      font-size: 12.5px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--text-muted);
+      margin-bottom: 14px;
+    }
+
+    .paper-item {
+      margin-bottom: 24px;
+    }
+
+    .paper-item:last-child {
+      margin-bottom: 0;
+    }
+
+    .paper-title {
+      font-size: 16.5px;
+      font-weight: 600;
+      color: var(--text-primary);
+      margin-bottom: 6px;
+    }
+
+    .paper-meta {
+      font-size: 14px;
+      color: var(--text-muted);
+      margin-bottom: 8px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .status-badge {
+      display: inline-block;
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--accent-color);
+      background-color: var(--badge-bg);
+      padding: 2px 8px;
+      border-radius: 3px;
+      border: 1px solid var(--border-color);
+    }
+
+    details.abstract-box {
+      margin-top: 8px;
+      font-size: 14.5px;
+    }
+
+    details.abstract-box summary {
+      cursor: pointer;
+      color: var(--accent-color);
+      font-weight: 500;
+      font-size: 14px;
+      display: inline-block;
+      user-select: none;
+    }
+
+    details.abstract-box summary:hover {
+      text-decoration: underline;
+    }
+
+    details.abstract-box p {
+      margin-top: 10px;
+      padding-left: 14px;
+      border-left: 2px solid var(--border-color);
+      color: var(--text-body);
+      line-height: 1.6;
+    }
+
+    /* Short Notes / Expandable Posts */
+    .notes-list {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    details.note-item {
+      border-bottom: 1px solid #f3f4f6;
+      padding-bottom: 14px;
+    }
+
+    details.note-item:last-child {
+      border-bottom: none;
+      padding-bottom: 0;
+    }
+
+    details.note-item summary {
+      cursor: pointer;
+      list-style: none;
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 16px;
+      font-size: 15.5px;
+      font-weight: 500;
+      color: var(--text-primary);
+    }
+
+    details.note-item summary::-webkit-details-marker {
+      display: none;
+    }
+
+    details.note-item summary:hover .note-title {
+      color: var(--accent-color);
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+
+    .note-date {
+      font-size: 13.5px;
+      font-weight: 400;
+      color: var(--text-muted);
+      white-space: nowrap;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .note-body {
+      margin-top: 10px;
+      padding-left: 14px;
+      border-left: 2px solid var(--border-color);
+      font-size: 15px;
+      color: var(--text-body);
+      line-height: 1.65;
+    }
+
+    .note-body p + p {
+      margin-top: 10px;
+    }
+
+    /* Chronological Entries (Education & Experience) */
+    .edu-summary {
+      font-size: 15px;
+      color: var(--text-body);
+      margin-bottom: 18px;
+    }
+
+    .entry-list {
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .entry-item {
+      display: grid;
+      grid-template-columns: 145px 1fr;
+      gap: 16px;
+      align-items: baseline;
+    }
+
+    .entry-period {
+      font-size: 14px;
+      color: var(--text-muted);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .entry-content .entry-subtitle {
+      font-size: 15px;
+      color: var(--text-body);
+      margin-top: 2px;
+    }
+
+    /* Footer */
+    footer {
+      max-width: var(--max-width);
+      margin: 0 auto;
+      padding: 24px 24px 48px;
+      border-top: 1px solid var(--border-color);
+      font-size: 13.5px;
+      color: var(--text-muted);
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    /* Responsive Design */
+    @media (max-width: 640px) {
+      .nav-container {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 10px;
+      }
+
+      .nav-right {
+        width: 100%;
+        justify-content: space-between;
+        gap: 12px;
+      }
+
+      .nav-links {
+        gap: 12px;
+        font-size: 13px;
+      }
+
+      .container {
+        padding: 40px 20px 56px;
+      }
+
+      .profile-header h1 {
+        font-size: 28px;
+      }
+
+      .profile-bio {
+        text-align: left;
+      }
+
+      .interests-list {
+        grid-template-columns: 1fr;
+      }
+
+      .entry-item {
+        grid-template-columns: 1fr;
+        gap: 4px;
+      }
+
+      details.note-item summary {
+        flex-direction: column;
+        gap: 2px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Navigation -->
+  <nav class="site-nav" aria-label="Asosiy navigatsiya">
+    <div class="nav-container">
+      <a href="#top" class="nav-brand" data-i18n="brandName">Murodjon Yöldoşev</a>
+      <div class="nav-right">
+        <ul class="nav-links">
+          <li><a href="#research-interests" data-i18n="navResearch">Ilmiy yönalişlar</a></li>
+          <li><a href="#publications" data-i18n="navPublications">Tadqiqotlar</a></li>
+          <li><a href="#education" data-i18n="navEducation">Ta’lim</a></li>
+          <li><a href="#experience" data-i18n="navExperience">Mehnat faoliyati</a></li>
+          <!-- Qaydlar bo'limi faollashtirilganda quyidagi qator izohdan chiqariladi: -->
+          <!-- <li><a href="#notes" data-i18n="navNotes">Qaydlar</a></li> -->
+        </ul>
+        <button id="lang-btn" type="button" class="lang-toggle" aria-label="Switch language to English">EN</button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Main Content -->
+  <main id="top" class="container">
+
+    <!-- Header / Academic Bio -->
+    <header class="profile-header">
+      <div class="avatar-wrapper">
+        <!-- Portret rasmingizni loyiha papkasiga 'profile.jpg' nomi bilan joylashtiring -->
+        <img src="profile.jpg" alt="Murodjon Yöldoşev" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
+        <span class="avatar-fallback" style="display:none;">MY</span>
+      </div>
+
+      <h1 data-i18n="fullName">Murodjon Yöldoşev</h1>
+      <p class="profile-affiliation" data-i18n-html="affiliation">
+        <strong>Iqtisodiyot yönalişi magistranti</strong>, Osiyo Xalqaro Universiteti<br>
+        <strong>Matbuot kotibi va media menejer</strong>, ŞARQ Universiteti
+      </p>
+
+      <div class="profile-bio">
+        <p data-i18n="bio">
+          ŞARQ Universitetida matbuot kotibi va media menejer sifatida faoliyat yuritaman. Ilmiy tadqiqotlarim marketing, raqamli iqtisodiyot va AI yönalişlariga qaratilgan.
+        </p>
+      </div>
+
+      <div class="academic-links">
+        <a href="mailto:murodjcn@gmail.com" data-i18n="linkEmail">Elektron poçta</a>
+        <span class="sep">•</span>
+        <a href="https://scholar.google.com/citations?user=RIXswEYAAAAJ" target="_blank" rel="noopener noreferrer">Google Scholar</a>
+        <span class="sep">•</span>
+        <a href="https://orcid.org/0009-0001-8690-0485" target="_blank" rel="noopener noreferrer">ORCID</a>
+        <span class="sep">•</span>
+        <a href="https://t.me/murod_navruzovich" target="_blank" rel="noopener noreferrer">Telegram</a>
+      </div>
+    </header>
+
+    <!-- Research Interests -->
+    <section id="research-interests">
+      <h2 data-i18n="secResearch">Ilmiy qiziqişlar</h2>
+      <ul class="interests-list">
+        <li data-i18n="int1">Marketing va strategik marketing</li>
+        <li data-i18n="int2">Raqamli iqtisodiyot va raqamli marketing</li>
+        <li data-i18n="int3">Marketingda AI</li>
+        <li data-i18n="int4">AI va inson yaratgan reklamada autentiklik va işonç</li>
+      </ul>
+    </section>
+
+    <!-- Publications & Current Research -->
+    <section id="publications">
+      <h2 data-i18n="secPublications">Tadqiqotlar va naşrlar</h2>
+
+      <div class="research-group-label" data-i18n="groupWorking">Tayyorlanayotgan ilmiy işlar</div>
+
+      <article class="paper-item">
+        <h3 class="paper-title" data-i18n="paperTitle">
+          Sun’iy intellekt va inson yaratgan reklamaga istemolçi munosabati: autentiklik va işonçning roli
+        </h3>
+        <div class="paper-meta">
+          <span data-i18n="paperAuthor">Murodjon Yöldoşev</span>
+          <span class="status-badge" data-i18n="paperStatus">Tayyorlanmoqda</span>
+        </div>
+        <details class="abstract-box">
+          <summary data-i18n="abstractLabel">Annotatsiya</summary>
+          <p data-i18n="paperAbstract">
+            Uşbu tadqiqot sun’iy intellekt yaratgan reklama kontenti va inson tomonidan yaratilgan reklamaga istemolçilarning munosabatini örganadi. Unda reklama autentikligi va istemolçi işonçining reklama munosabati hamda xarid niyatiga ta’sir mexanizmlari tahlil qilinadi.
+          </p>
+        </details>
+      </article>
+    </section>
+
+    <!-- Education -->
+    <section id="education">
+      <h2 data-i18n="secEducation">Ta’lim</h2>
+      <p class="edu-summary" data-i18n="eduSummary">
+        Ma’lumoti — oliy; mutaxassisligi — iqtisodçi.
+      </p>
+      <div class="entry-list">
+        <div class="entry-item">
+          <div class="entry-period" data-i18n="edu1Period">Magistratura</div>
+          <div class="entry-content">
+            <h3 data-i18n="edu1School">Osiyo Xalqaro Universiteti</h3>
+            <div class="entry-subtitle" data-i18n="edu1Degree">Iqtisodiyot (tarmoqlar va sohalar böyiça)</div>
+          </div>
+        </div>
+
+        <div class="entry-item">
+          <div class="entry-period" data-i18n="edu2Period">Bakalavr</div>
+          <div class="entry-content">
+            <h3 data-i18n="edu2School">Navoiy davlat konçilik va texnologiyalar universiteti</h3>
+            <div class="entry-subtitle" data-i18n="edu2Degree">Iqtisodiyot (tarmoqlar va sohalar böyiça)</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Work Experience -->
+    <section id="experience">
+      <h2 data-i18n="secExperience">Mehnat faoliyati</h2>
+      <div class="entry-list">
+        <div class="entry-item">
+          <div class="entry-period" data-i18n="exp1Period">Hozirgi vaqtda</div>
+          <div class="entry-content">
+            <h3 data-i18n="exp1Org">ŞARQ Universiteti</h3>
+            <div class="entry-subtitle" data-i18n="exp1Role">Matbuot kotibi / Media menejer</div>
+          </div>
+        </div>
+
+        <div class="entry-item">
+          <div class="entry-period" data-i18n="exp2Period">Avvalgi faoliyat</div>
+          <div class="entry-content">
+            <h3 data-i18n="exp2Org">Navoiy şahar hokimligi Axborot xizmati</h3>
+            <div class="entry-subtitle" data-i18n="exp2Role">Matbuot kotibi yordamçisi</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!--
+    ========================================================================
+    QISQA MAQOLALAR VA QAYDLAR (NOTES) BO'LIMI SHABLONI
+    Birinchi maqola/post yozganingizda yuqori va pastdagi izoh belgilarini olib tashlang:
+    ========================================================================
+    <section id="notes">
+      <h2 data-i18n="secNotes">Qisqa maqolalar va qaydlar</h2>
+      <div class="notes-list">
+
+        <details class="note-item">
+          <summary>
+            <span class="note-title">Maqola yoki qayd sarlavhasi</span>
+            <span class="note-date">Dekabr 2026</span>
+          </summary>
+          <div class="note-body">
+            <p>Bu yerga qisqa ilmiy mulohaza, konferensiya taassuroti yoki maqola matnini yozasiz.</p>
+          </div>
+        </details>
+
+      </div>
+    </section>
+    -->
+
+  </main>
+
+  <!-- Footer -->
+  <footer>
+    <span data-i18n="footerCopy">&copy; 2026 Murodjon Yöldoşev</span>
+    <span data-i18n="footerUpdated">Oxirgi yangilaniş: Dekabr 2026</span>
+  </footer>
+
+  <script>
+    const translations = {
+      en: {
+        pageTitle: "Murodjon Yuldoshev — M.A. Student in Economics & Researcher",
+        pageDesc: "Academic webpage of Murodjon Yo‘ldoshev, M.A. Student in Economics at Asia International University and Press Secretary / Media Manager at SHARQ University.",
+        brandName: "Murodjon Yuldoshev",
+        navResearch: "Research",
+        navPublications: "Publications",
+        navEducation: "Education",
+        navExperience: "Experience",
+        navNotes: "Notes",
+        fullName: "Murodjon Yuldoshev",
+        affiliation: "<strong>M.A. Student in Economics</strong>, Asia International University<br><strong>Press Secretary &amp; Media Manager</strong>, SHARQ University",
+        bio: "Press Secretary and Media Manager at SHARQ University. My research focuses on marketing, digital economy, and AI.",
+        linkEmail: "Email",
+        secResearch: "Research Interests",
+        int1: "Marketing & Strategic Marketing",
+        int2: "Digital Economy & Digital Marketing",
+        int3: "AI in Marketing",
+        int4: "Authenticity & Trust in AI vs. Human Advertising",
+        secPublications: "Research & Publications",
+        groupWorking: "Working Papers & Ongoing Research",
+        paperTitle: "Consumer Responses to AI-Generated and Human-Created Advertising: The Role of Authenticity and Trust",
+        paperAuthor: "Murodjon Yo‘ldoshev",
+        paperStatus: "In Progress",
+        abstractLabel: "Abstract",
+        paperAbstract: "This ongoing study investigates consumer perceptions and behavioral responses toward AI-generated advertising content compared to human-created advertising, examining the roles of perceived authenticity and consumer trust in shaping attitudes and purchase intentions.",
+        secEducation: "Education",
+        eduSummary: "Higher education; specialization — economist.",
+        edu1Period: "Master’s Degree",
+        edu1School: "Asia International University",
+        edu1Degree: "Economics (by Sectors and Industries)",
+        edu2Period: "Bachelor’s Degree",
+        edu2School: "Navoi State University of Mining and Technologies",
+        edu2Degree: "Economics (by Sectors and Industries)",
+        secExperience: "Work Experience",
+        exp1Period: "Current",
+        exp1Org: "SHARQ University",
+        exp1Role: "Press Secretary / Media Manager",
+        exp2Period: "Previous",
+        exp2Org: "Press Service of the Navoi City Administration",
+        exp2Role: "Assistant to the Press Secretary",
+        secNotes: "Notes & Short Essays",
+        footerCopy: "© 2026 Murodjon Yo‘ldoshev",
+        footerUpdated: "Last updated: December 2026"
+      }
+    };
+
+    const uzDefault = {};
+    let currentLang = "uz";
+
+    document.querySelectorAll("[data-i18n]").forEach(el => {
+      uzDefault[el.getAttribute("data-i18n")] = el.textContent;
+    });
+    document.querySelectorAll("[data-i18n-html]").forEach(el => {
+      uzDefault[el.getAttribute("data-i18n-html")] = el.innerHTML;
+    });
+    uzDefault.pageTitle = document.getElementById("page-title").textContent;
+    uzDefault.pageDesc = document.getElementById("page-desc").getAttribute("content");
+
+    function setLanguage(lang) {
+      currentLang = lang;
+      const btn = document.getElementById("lang-btn");
+
+      if (lang === "en") {
+        document.documentElement.lang = "en";
+        document.getElementById("page-title").textContent = translations.en.pageTitle;
+        document.getElementById("page-desc").setAttribute("content", translations.en.pageDesc);
+
+        document.querySelectorAll("[data-i18n]").forEach(el => {
+          const key = el.getAttribute("data-i18n");
+          if (translations.en[key] !== undefined) {
+            el.textContent = translations.en[key];
+          }
+        });
+
+        document.querySelectorAll("[data-i18n-html]").forEach(el => {
+          const key = el.getAttribute("data-i18n-html");
+          if (translations.en[key] !== undefined) {
+            el.innerHTML = translations.en[key];
+          }
+        });
+
+        btn.textContent = "ÖZ";
+        btn.setAttribute("aria-label", "Switch language to Uzbek");
+      } else {
+        document.documentElement.lang = "uz";
+        document.getElementById("page-title").textContent = uzDefault.pageTitle;
+        document.getElementById("page-desc").setAttribute("content", uzDefault.pageDesc);
+
+        document.querySelectorAll("[data-i18n]").forEach(el => {
+          const key = el.getAttribute("data-i18n");
+          if (uzDefault[key] !== undefined) {
+            el.textContent = uzDefault[key];
+          }
+        });
+
+        document.querySelectorAll("[data-i18n-html]").forEach(el => {
+          const key = el.getAttribute("data-i18n-html");
+          if (uzDefault[key] !== undefined) {
+            el.innerHTML = uzDefault[key];
+          }
+        });
+
+        btn.textContent = "EN";
+        btn.setAttribute("aria-label", "Switch language to English");
+      }
+    }
+
+    document.getElementById("lang-btn").addEventListener("click", () => {
+      setLanguage(currentLang === "uz" ? "en" : "uz");
+    });
+  </script>
+
+</body>
+</html>
