@@ -7,15 +7,13 @@
   <meta id="page-desc" name="description" content="Murodjon Yöldoşevning şaxsiy veb-sayti. Iqtisodçi, Marketolog. Ilmiy yönalişlar: marketing, raqamli iqtisodiyot va AI.">
   <meta name="author" content="Murodjon Yöldoşev">
 
-  <!-- Open Graph / Academic Sharing Metadata -->
   <meta property="og:title" content="Murodjon Yöldoşev — Iqtisodçi, Marketolog">
   <meta property="og:description" content="Iqtisodçi, Marketolog | Marketing, raqamli iqtisodiyot va AI tadqiqotlari.">
   <meta property="og:type" content="website">
 
-  <!-- Google Fonts: Newsreader (Classic Serif) & Inter (Clean Sans-Serif) -->
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,500;0,6..72,600;1,6..72,400&display=swap" rel="stylesheet">
+  <link rel="preconnect" href="https://googleapis.com">
+  <link rel="preconnect" href="https://gstatic.com" crossorigin>
+  <link href="https://googleapis.com" rel="stylesheet">
 
   <style>
     :root {
@@ -32,16 +30,8 @@
       --max-width: 760px;
     }
 
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
-
-    html {
-      scroll-behavior: smooth;
-    }
-
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
     body {
       background-color: var(--bg-color);
       color: var(--text-body);
@@ -50,604 +40,361 @@
       line-height: 1.65;
       -webkit-font-smoothing: antialiased;
     }
+    a { color: var(--accent-color); text-decoration: none; transition: color 0.15s ease; }
+    a:hover { color: var(--accent-hover); text-decoration: underline; text-underline-offset: 3px; }
 
-    a {
-      color: var(--accent-color);
-      text-decoration: none;
-      transition: color 0.15s ease;
+    .site-nav { border-bottom: 1px solid var(--border-color); background-color: rgba(255, 255, 255, 0.96); position: sticky; top: 0; z-index: 10; }
+    .nav-container { max-width: var(--max-width); margin: 0 auto; padding: 16px 24px; display: flex; justify-content: space-between; align-items: center; gap: 16px; }
+    .nav-brand { font-family: var(--font-serif); font-size: 18px; font-weight: 600; color: var(--text-primary); white-space: nowrap; }
+    .nav-brand:hover { text-decoration: none; }
+    .nav-right { display: flex; align-items: center; flex-wrap: wrap; gap: 20px; }
+    .nav-links { display: flex; flex-wrap: wrap; gap: 18px; list-style: none; font-size: 14px; font-weight: 500; }
+    .nav-links a { color: var(--text-muted); }
+    .nav-links a:hover { color: var(--text-primary); text-decoration: none; }
+    .lang-toggle { background: var(--bg-color); border: 1px solid var(--border-color); color: var(--accent-color); font-family: var(--font-sans); font-size: 12.5px; font-weight: 600; padding: 4px 10px; border-radius: 4px; cursor: pointer; }
+    .lang-toggle:hover { background-color: var(--badge-bg); border-color: #cbd5e1; }
+
+    .container { max-width: var(--max-width); margin: 0 auto; padding: 56px 24px 72px; }
+    .profile-header { text-align: center; padding-bottom: 44px; border-bottom: 1px solid var(--border-color); }
+    .avatar-wrapper { width: 140px; height: 160px; margin: 0 auto 24px; border-radius: 14px; overflow: hidden; border: 1px solid var(--border-color); background-color: #f9fafb; display: flex; align-items: center; justify-content: center; }
+    .avatar-wrapper img { width: 100%; height: 100%; object-fit: cover; object-position: center top; display: block; }
+    .avatar-fallback { font-family: var(--font-serif); font-size: 32px; font-weight: 600; color: var(--accent-color); letter-spacing: 0.04em; }
+    .profile-header h1 { font-family: var(--font-serif); font-size: 34px; font-weight: 600; color: var(--text-primary); line-height: 1.2; margin-bottom: 8px; letter-spacing: -0.01em; }
+    .profile-affiliation { font-size: 16.5px; color: var(--text-muted); margin-bottom: 22px; line-height: 1.5; font-weight: 500; }
+    .academic-links { display: flex; justify-content: center; flex-wrap: wrap; gap: 10px 18px; font-size: 14px; font-weight: 500; }
+    .academic-links span.sep { color: #d1d5db; user-select: none; }
+
+    section { padding: 40px 0; border-bottom: 1px solid var(--border-color); }
+    section:last-of-type { border-bottom: none; }
+    h2 { font-family: var(--font-serif); font-size: 23px; font-weight: 600; color: var(--text-primary); margin-bottom: 20px; letter-spacing: -0.01em; }
+    h3 { font-family: var(--font-sans); font-size: 16px; font-weight: 600; color: var(--text-primary); line-height: 1.45; }
+
+    .interests-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px 28px; padding-left: 18px; }
+    .interests-list li { color: var(--text-body); font-size: 15.5px; }
+
+    .research-group-label { font-size: 12.5px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.06em; color: var(--text-muted); margin-bottom: 14px; }
+    .paper-item { margin-bottom: 24px; }
+    .paper-title { font-size: 16.5px; font-weight: 600; color: var(--text-primary); margin-bottom: 6px; }
+    .paper-meta { font-size: 14px; color: var(--text-muted); margin-bottom: 8px; display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+    .status-badge { display: inline-block; font-size: 12px; font-weight: 500; color: var(--accent-color); background-color: var(--badge-bg); padding: 2px 8px; border-radius: 3px; border: 1px solid var(--border-color); }
+    details.abstract-box { margin-top: 8px; font-size: 14.5px; }
+    details.abstract-box summary { cursor: pointer; color: var(--accent-color); font-weight: 500; font-size: 14px; display: inline-block; user-select: none; }
+    details.abstract-box p { margin-top: 10px; padding-left: 14px; border-left: 2px solid var(--border-color); color: var(--text-body); line-height: 1.6; }
+
+    .notes-list { display: flex; flex-direction: column; gap: 18px; }
+    details.note-item { border-bottom: 1px solid #f3f4f6; padding-bottom: 18px; }
+    details.note-item:last-child { border-bottom: none; padding-bottom: 0; }
+    details.note-item summary { cursor: pointer; list-style: none; display: flex; justify-content: space-between; align-items: baseline; gap: 16px; font-size: 15.5px; font-weight: 600; color: var(--text-primary); }
+    details.note-item summary::-webkit-details-marker { display: none; }
+    details.note-item summary:hover .note-title { color: var(--accent-color); text-decoration: underline; text-underline-offset: 3px; }
+    .note-date { font-size: 13.5px; font-weight: 400; color: var(--text-muted); white-space: nowrap; font-variant-numeric: tabular-nums; }
+    .note-body { margin-top: 12px; padding-left: 14px; border-left: 2px solid var(--border-color); font-size: 15px; color: var(--text-body); line-height: 1.65; }
+    .note-body p { margin-bottom: 12px; text-indent: 1.5rem; }
+    .note-body p:last-child { margin-bottom: 0; }
+
+    .edu-summary { font-size: 15px; color: var(--text-body); margin-bottom: 18px; }
+    .entry-list { display: flex; flex-direction: column; gap: 18px; }
+    .entry-item { display: grid; grid-template-columns: 145px 1fr; gap: 16px; align-items: baseline; }
+    .entry-period { font-size: 14px; color: var(--text-muted); font-variant-numeric: tabular-nums; }
+    .entry-content .entry-subtitle { font-size: 15px; color: var(--text-body); margin-top: 2px; }
+
+    footer { max-width: var(--max-width); margin: 0 auto; padding: 24px 24px 48px; border-top: 1px solid var(--border-color); font-size: 13.5px; color: var(--text-muted); display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px; }
+
+    @media (max-width: 640px) {
+      .nav-container { flex-direction: column; align-items: flex-start; gap: 10px; }
+      .nav-right { width: 100%; justify-content: space-between; gap: 12px; }
+      .nav-links { gap: 12px; font-size: 13px; }
+      .container { padding: 40px 20px 56px; }
+      .profile-header h1 { font-size: 28px; }
+      .interests-list { grid-template-columns: 1fr; }
+      .entry-item { grid-template-columns: 1fr; gap: 4px; }
+      details.note-item summary { flex-direction: column; gap: 2px; }
+    }
+  </style>
+</head>
+
+<body>
+
+  <nav class="site-nav" aria-label="Asosiy navigatsiya">
+    <div class="nav-container">
+      <a href="#top" class="nav-brand" data-i18n="brandName">Murodjon Yöldoşev</a>
+      <div class="nav-right">
+        <ul class="nav-links">
+          <li><a href="#research-interests" data-i18n="navResearch">Ilmiy yönalişlar</a></li>
+          <li><a href="#publications" data-i18n="navPublications">Tadqiqotlar</a></li>
+          <li><a href="#notes" data-i18n="navNotes">Qaydlar</a></li>
+          <li><a href="#education" data-i18n="navEducation">Ta’lim</a></li>
+          <li><a href="#experience" data-i18n="navExperience">Mehnat faoliyati</a></li>
+        </ul>
+        <button id="lang-btn" type="button" class="lang-toggle" aria-label="Switch language to English">EN</button>
+      </div>
+    </div>
+  </nav>
+
+  <main id="top" class="container">
+
+    <header class="profile-header">
+      <div class="avatar-wrapper">
+        <img src="profile.jpg" alt="Murodjon Yöldoşev" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
+        <span class="avatar-fallback" style="display:none;">MY</span>
+      </div>
+
+      <h1 data-i18n="fullName">Murodjon Yöldoşev</h1>
+      <p class="profile-affiliation" data-i18n="affiliation">Iqtisodçi, Marketolog</p>
+
+      <div class="academic-links">
+        <a href="mailto:murodjcn@gmail.com" data-i18n="linkEmail">Elektron poçta</a>
+        <span class="sep">•</span>
+        <a href="https://google.com" target="_blank" rel="noopener noreferrer">Google Scholar</a>
+        <span class="sep">•</span>
+        <a href="https://orcid.org" target="_blank" rel="noopener noreferrer">ORCID</a>
+        <span class="sep">•</span>
+        <a href="https://t.me" target="_blank" rel="noopener noreferrer">Telegram</a>
+      </div>
+    </header>
+
+    <section id="research-interests">
+      <h2 data-i18n="secResearch">Ilmiy qiziqişlar</h2>
+      <ul class="interests-list">
+        <li data-i18n="int1">Marketing va strategik marketing</li>
+        <li data-i18n="int2">Raqamli iqtisodiyot va raqamli marketing</li>
+        <li data-i18n="int3">Marketingda AI</li>
+        <li data-i18n="int4">AI va inson yaratgan reklamada autentiklik va işonç</li>
+      </ul>
+    </section>
+
+    <section id="publications">
+      <h2 data-i18n="secPublications">Tadqiqotlar va naşrlar</h2>
+      <div class="research-group-label" data-i18n="groupWorking">Tayyorlanayotgan ilmiy işlar</div>
+      <article class="paper-item">
+        <h3 class="paper-title" data-i18n="paperTitle">
+          Sun’iy intellekt va inson yaratgan reklamaga istemolçi munosabati: autentiklik va işonçning roli
+        </h3>
+        <div class="paper-meta">
+          <span data-i18n="paperAuthor">Murodjon Yöldoşev</span>
+          <span class="status-badge" data-i18n="paperStatus">Tayyorlanmoqda</span>
+        </div>
+        <details class="abstract-box">
+          <summary data-i18n="abstractLabel">Annotatsiya</summary>
+          <p data-i18n="paperAbstract">
+            Uşbu tadqiqot sun’iy intellekt yaratgan reklama kontenti va inson tomonidan yaratilgan reklamaga istemolçilarning munosabatini örganadi. Unda reklama autentikligi va istemolçi işonçining reklama munosabati hamda xarid niyatiga ta’sir mexanizmlari tahlil qilinadi.
+          </p>
+        </details>
+      </article>
+    </section>
+
+    <section id="notes">
+      <h2 data-i18n="secNotes">Qaydlar va qisqa maqolalar</h2>
+      <div class="notes-list">
+
+        <details id="nazorat-va-rivojlanish" class="note-item" open>
+          <summary>
+            <span class="note-title" data-i18n="note1Title">Nazorat har doim ham rivojlanişga olib kelmaydi: muvozanatni topiş muhim</span>
+            <span class="note-date" data-i18n="note1Date">Dekabr 2026</span>
+          </summary>
+          <div class="note-body">
+            <p data-i18n="note1P1">
+              Qaysi soha ustidan nazorat kuçaysa, aynan öşa soha erkin harakat qiliş imkoniyatidan mahrum böladi. Turli yönalişlar böyiça alohida vazirliklarning mavjudligi ham baʼzan bu sohalarning rivojlanişini çeklab, “kislorod şilangi” qisilganidek taʼsir qiladi.
+            </p>
+            <p data-i18n="note1P2">
+              Misol uçun, maktablarda öquvçilarning davomati va intizomini nazorat qiliş uçun Milliy gvardiya xodimlari biriktirildi. Natijada, taʼlim jarayonining asosiy eʼtibori bolalarga sifatli bilim berişga emas, balki davomat, maktab formasi, soç turmagi va intizomiy çoralarga qaratildi. Xuddi şunday, oliygohlarda ham kredit-modul tizimi joriy etilişi bilan taʼlim sifatiga emas, balki davomat, forma, soç-soqol va taşqi tartib-qoidalarga haddan taşqari eʼtibor berila boşlandi. Bu esa tizimni rivojlantirişdan köra, nazoratni kuçaytirişga, taʼlim sifatini esa pasaytirişga xizmat qilib qoldi.
+            </p>
+            <p data-i18n="note1P3">
+              Şuningdek, haydovçilarning tezligini nazorat qiliş ham "davlat nazorati"ga ötib, radarlar va qoidabuzarlarni aniqlovçi kameralar avval tartibni saqlaşga xizmat qilgan bölsa, hozirda asosan jarima yoziş mexanizmiga aylanib bormoqda.
+            </p>
+            <p data-i18n="note1P4">
+              Davlat barça sohalarni birdek nazorat qila olmaydi, çunki bu tizim murakkabligi va resurslarning çeklanganligi bilan boğliq. Şu sababli, aynan davlat nazoratidagi sohalarning rivojlanişi qiyinlaşişi tabiiy holatga aylanadi.
+            </p>
+            <p data-i18n="note1P5">
+              Xususiy sektorning rivojlanişi esa, aksinça, nazoratning kamayişi bilan boğliq. Erkin raqobat, innovatsiyalar va bozor talabiga moslaşiş imkoniyati aynan xususiy taşabbuskorlik orqali yuzaga çiqadi. Şu bois, strategik ahamiyatga ega bölgan bir-ikki asosiy sohani nazoratda uşlab, qolgan sektorlarni erkinlikka çiqariş muhim.
+            </p>
+            <p data-i18n="note1P6">
+              Ayni paytda mamlakatimizda bosqiçma-bosqiç islohotlar amalga oşirilmoqda. Maqsad – iqtisodiyotning strategik tarmoqlarini nazorat qiliş bilan birga, boşqa sohalarda tadbirkorlik va innovatsiyalar uçun erkin muhit yaratiş.
+            </p>
+          </div>
+        </details>
+
+        <details id="musobaqada-emasmiz" class="note-item" open>
+          <summary>
+            <span class="note-title" data-i18n="note2Title">Biz musobaqada(emas)miz!</span>
+            <span class="note-date" data-i18n="note2Date">Dekabr 2026</span>
+          </summary>
+          <div class="note-body">
+            <p data-i18n="note2P1">
+              Instagram bugun bizni bor hayotimizdan qoniqmaslikka, doimo nimadir yetişmayotgandek yaşaşga undayotgandek. Boşqalarning hayotiga qarab, özimizdagi bor neʼmatlarning qadrini unutmoqdamiz.
+            </p>
+            <p data-i18n="note2P2">
+              Har oy yangi kiyim olmaslik, eng sönggi rusumdagi telefondan foydalanmaslik – bu mutlaqo normal. Afsuski, jamiyatda insonni bilimi va dunyoqaraşiga emas, kiyimi va moddiy imkoniyatlariga qarab baholaş kuçaymoqda.
+            </p>
+            <p data-i18n="note2P3">
+              Menimça, insonning qadri uning mol-mulki bilan ölçanmaydi.
+            </p>
+            <p data-i18n="note2P4">
+              Haqiqiy erkinlik – boşqalarga öxşaşga urinmasdan, boriga şukr qilib, oddiy yaşaşdan uyalmaslikdir.
+            </p>
+          </div>
+        </details>
+
+      </div>
+    </section>
+
+    <section id="education">
+      <h2 data-i18n="secEducation">Ta’lim</h2>
+      <p class="edu-summary" data-i18n="eduSummary">Ma’lumoti — oliy; mutaxassisligi — iqtisodçi.</p>
+      <div class="entry-list">
+        <div class="entry-item">
+          <div class="entry-period" data-i18n="edu1Period">Magistratura</div>
+          <div class="entry-content">
+            <h3 data-i18n="edu1School">Osiyo Xalqaro Universiteti</h3>
+            <div class="entry-subtitle" data-i18n="edu1Degree">Iqtisodiyot (tarmoqlar va sohalar böyiça)</div>
+          </div>
+        </div>
+        <div class="entry-item">
+          <div class="entry-period" data-i18n="edu2Period">Bakalavr</div>
+          <div class="entry-content">
+            <h3 data-i18n="edu2School">Navoiy davlat konçilik va texnologiyalar universiteti</h3>
+            <div class="entry-subtitle" data-i18n="edu2Degree">Iqtisodiyot (tarmoqlar va sohalar böyiça)</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="experience">
+      <h2 data-i18n="secExperience">Mehnat faoliyati</h2>
+      <div class="entry-list">
+        <div class="entry-item">
+          <div class="entry-period" data-i18n="exp1Period">Hozirgi vaqtda</div>
+          <div class="entry-content">
+            <h3 data-i18n="exp1Org">ŞARQ Universiteti</h3>
+            <div class="entry-subtitle" data-i18n="exp1Role">Matbuot kotibi / Media menejer</div>
+          </div>
+        </div>
+        <div class="entry-item">
+          <div class="entry-period" data-i18n="exp2Period">Avvalgi faoliyat</div>
+          <div class="entry-content">
+            <h3 data-i18n="exp2Org">Navoiy şahar hokimligi Axborot xizmati</h3>
+            <div class="entry-subtitle" data-i18n="exp2Role">Matbuot kotibi yordamçisi</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer>
+    <span data-i18n="footerCopy">&copy; 2026 Murodjon Yöldoşev</span>
+    <span data-i18n="footerUpdated">Oxirgi yangilaniş: Dekabr 2026</span>
+  </footer>
+
+  <script>
+    const translations = {
+      en: {
+        pageTitle: "Murodjon Yuldoshev — Economist, Marketer",
+        pageDesc: "Personal webpage of Murodjon Yuldoshev. Economist, Marketer. Research focuses on marketing, digital economy, and AI.",
+        brandName: "Murodjon Yuldoshev",
+        navResearch: "Research",
+        navPublications: "Publications",
+        navNotes: "Notes",
+        navEducation: "Education",
+        navExperience: "Experience",
+        fullName: "Murodjon Yuldoshev",
+        affiliation: "Economist, Marketer",
+        linkEmail: "Email",
+        secResearch: "Research Interests",
+        int1: "Marketing & Strategic Marketing",
+        int2: "Digital Economy & Digital Marketing",
+        int3: "AI in Marketing",
+        int4: "Authenticity & Trust in AI vs. Human Advertising",
+        secPublications: "Research & Publications",
+        groupWorking: "Working Papers & Ongoing Research",
+        paperTitle: "Consumer Responses to AI-Generated and Human-Created Advertising: The Role of Authenticity and Trust",
+        paperAuthor: "Murodjon Yuldoshev",
+        paperStatus: "In Progress",
+        abstractLabel: "Abstract",
+        paperAbstract: "This ongoing study investigates consumer perceptions and behavioral responses toward AI-generated advertising content compared to human-created advertising, examining the roles of perceived authenticity and consumer trust in shaping attitudes and purchase intentions.",
+        secNotes: "Notes & Short Essays",
+        note1Title: "Control Does Not Always Bring Development: Finding the Right Balance",
+        note1Date: "December 2026",
+        note1P1: "Whenever control over a sector tightens, that very field loses room for free movement. Separate ministries across many directions can sometimes constrain development, acting much like a pinched oxygen line.",
+        note1P2: "For example, National Guard personnel were assigned to monitor student attendance and discipline in schools. As a result, attention in education shifted away from quality instruction toward attendance, school uniform, hairstyle, and disciplinary measures. Similarly, with the credit-module system in higher education, excessive focus has often fallen on attendance, dress code, grooming, and outward rules rather than educational quality—strengthening oversight while weighing down quality.",
+        note1P3: "Likewise, speed enforcement has become heavily centralized through state control, where speed cameras and violation detectors—once aimed primarily at order—increasingly function as penalty-collection mechanisms.",
+        note1P4: "The state cannot equally micromanage every sector due to system complexity and limited resources, making slower development in tightly controlled areas a natural consequence.",
+        note1P5: "Private-sector growth, by contrast, is tied to lighter control. Competition, innovation, and adaptation to market demand emerge through private initiative, which is why keeping a few core strategic sectors under oversight while opening others up matters.",
+        note1P6: "Gradual reforms are underway to pair oversight of strategic economic sectors with a freer environment for entrepreneurship and innovation elsewhere.",
+        note2Title: "We are (not) in a race!",
+        note2Date: "December 2026",
+        note2P1: "Today, Instagram seems to push us to be dissatisfied with our current lives and to live as if something is always missing. By looking at others' lives, we are forgetting the value of the blessings we already have.",
+        note2P2: "Not buying new clothes every month or not using the latest phone model is completely normal. Unfortunately, judging people by their clothes and material wealth rather than their knowledge and worldview is growing in society.",
+        note2P3: "In my opinion, a person's worth is not measured by their possessions.",
+        note2P4: "True freedom is not trying to imitate others, being grateful for what you have, and not being ashamed of living simply.",
+        secEducation: "Education",
+        eduSummary: "Higher education; specialization - economist.",
+        edu1Period: "Master’s Degree",
+        edu1School: "Asia International University",
+        edu1Degree: "Economics (by Sectors and Industries)",
+        edu2Period: "Bachelor’s Degree",
+        edu2School: "Navoi State University of Mining and Technologies",
+        edu2Degree: "Economics (by Sectors and Industries)",
+        secExperience: "Work Experience",
+        exp1Period: "Current",
+        exp1Org: "SHARQ University",
+        exp1Role: "Press Secretary / Media Manager",
+        exp2Period: "Previous",
+        exp2Org: "Press Service of the Navoi City Administration",
+        exp2Role: "Assistant to the Press Secretary",
+        footerCopy: "© 2026 Murodjon Yuldoshev",
+        footerUpdated: "Last updated: December 2026"
+      }
+    };
+
+    const uzDefault = {};
+    let currentLang = "uz";
+
+    document.querySelectorAll("[data-i18n]").forEach(el => {
+      uzDefault[el.getAttribute("data-i18n")] = el.textContent;
+    });
+    uzDefault.pageTitle = document.getElementById("page-title").textContent;
+    uzDefault.pageDesc = document.getElementById("page-desc").getAttribute("content");
+
+    function setLanguage(lang) {
+      currentLang = lang;
+      const btn = document.getElementById("lang-btn");
+
+      if (lang === "en") {
+        document.documentElement.lang = "en";
+        document.getElementById("page-title").textContent = translations.en.pageTitle;
+        document.getElementById("page-desc").setAttribute("content", translations.en.pageDesc);
+
+        document.querySelectorAll("[data-i18n]").forEach(el => {
+          const key = el.getAttribute("data-i18n");
+          if (translations.en[key] !== undefined) {
+            el.textContent = translations.en[key];
+          }
+        });
+
+        btn.textContent = "ÖZ";
+        btn.setAttribute("aria-label", "Switch language to Uzbek");
+      } else {
+        document.documentElement.lang = "uz";
+        document.getElementById("page-title").textContent = uzDefault.pageTitle;
+        document.getElementById("page-desc").setAttribute("content", uzDefault.pageDesc);
+
+        document.querySelectorAll("[data-i18n]").forEach(el => {
+          const key = el.getAttribute("data-i18n");
+          if (uzDefault[key] !== undefined) {
+            el.textContent = uzDefault[key];
+          }
+        });
+
+        btn.textContent = "EN";
+        btn.setAttribute("aria-label", "Switch language to English");
+      }
     }
 
-    a:hover {
-      color: var(--accent-hover);
-      text-decoration: underline;
-      text-underline-offset: 3px;
-    }
-
-    /* Top Minimal Navigation */
-    .site-nav {
-      border-bottom: 1px solid var(--border-color);
-      background-color: rgba(255, 255, 255, 0.96);
-      position: sticky;
-      top: 0;
-      z-index: 10;
-    }
-
-    .nav-container {
-      max-width: var(--max-width);
-      margin: 0 auto;
-      padding: 16px 24px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 16px;
-    }
-
-    .nav-brand {
-      font-family: var(--font-serif);
-      font-size: 18px;
-      font-weight: 600;
-      color: var(--text-primary);
-      white-space: nowrap;
-    }
-
-    .nav-brand:hover {
-      text-decoration: none;
-    }
-
-    .nav-right {
-      display: flex;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 20px;
-    }
-
-    .nav-links {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 18px;
-      list-style: none;
-      font-size: 14px;
-      font-weight: 500;
-    }
-
-    .nav-links a {
-      color: var(--text-muted);
-    }
-
-    .nav-links a:hover {
-      color: var(--text-primary);
-      text-decoration: none;
-    }
-
-    .lang-toggle {
-      background: var(--bg-color);
-      border: 1px solid var(--border-color);
-      color: var(--accent-color);
-      font-family: var(--font-sans);
-      font-size: 12.5px;
-      font-weight: 600;
-      padding: 4px 10px;
-      border-radius: 4px;
-      cursor: pointer;
-      transition: background-color 0.15s ease, border-color 0.15s ease;
-    }
-
-    .lang-toggle:hover {
-      background-color: var(--badge-bg);
-      border-color: #cbd5e1;
-    }
-
-    /* Main Academic Container */
-    .container {
-      max-width: var(--max-width);
-      margin: 0 auto;
-      padding: 56px 24px 72px;
-    }
-
-    /* Centered Academic Profile Header */
-    .profile-header {
-      text-align: center;
-      padding-bottom: 44px;
-      border-bottom: 1px solid var(--border-color);
-    }
-
-    .avatar-wrapper {
-      width: 140px;
-      height: 160px;
-      margin: 0 auto 24px;
-      border-radius: 14px;
-      overflow: hidden;
-      border: 1px solid var(--border-color);
-      background-color: #f9fafb;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
-
-    .avatar-wrapper img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      object-position: center top;
-      display: block;
-    }
-
-    .avatar-fallback {
-      font-family: var(--font-serif);
-      font-size: 32px;
-      font-weight: 600;
-      color: var(--accent-color);
-      letter-spacing: 0.04em;
-    }
-
-    .profile-header h1 {
-      font-family: var(--font-serif);
-      font-size: 34px;
-      font-weight: 600;
-      color: var(--text-primary);
-      line-height: 1.2;
-      margin-bottom: 8px;
-      letter-spacing: -0.01em;
-    }
-
-    .profile-affiliation {
-      font-size: 16.5px;
-      color: var(--text-muted);
-      margin-bottom: 22px;
-      line-height: 1.5;
-      font-weight: 500;
-    }
-
-    .academic-links {
-      display: flex;
-      justify-content: center;
-      flex-wrap: wrap;
-      gap: 10px 18px;
-      font-size: 14px;
-      font-weight: 500;
-    }
-
-    .academic-links span.sep {
-      color: #d1d5db;
-      user-select: none;
-    }
-
-    /* Sections */
-    section {
-      padding: 40px 0;
-      border-bottom: 1px solid var(--border-color);
-    }
-
-    section:last-of-type {
-      border-bottom: none;
-    }
-
-    h2 {
-      font-family: var(--font-serif);
-      font-size: 23px;
-      font-weight: 600;
-      color: var(--text-primary);
-      margin-bottom: 20px;
-      letter-spacing: -0.01em;
-    }
-
-    h3 {
-      font-family: var(--font-sans);
-      font-size: 16px;
-      font-weight: 600;
-      color: var(--text-primary);
-      line-height: 1.45;
-    }
-
-    /* Research Interests Grid */
-    .interests-list {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 10px 28px;
-      padding-left: 18px;
-    }
-
-    .interests-list li {
-      color: var(--text-body);
-      font-size: 15.5px;
-    }
-
-    /* Publications & Research */
-    .research-group-label {
-      font-size: 12.5px;
-      font-weight: 600;
-      text-transform: uppercase;
-      letter-spacing: 0.06em;
-      color: var(--text-muted);
-      margin-bottom: 14px;
-    }
-
-    .paper-item {
-      margin-bottom: 24px;
-    }
-
-    .paper-item:last-child {
-      margin-bottom: 0;
-    }
-
-    .paper-title {
-      font-size: 16.5px;
-      font-weight: 600;
-      color: var(--text-primary);
-      margin-bottom: 6px;
-    }
-
-    .paper-meta {
-      font-size: 14px;
-      color: var(--text-muted);
-      margin-bottom: 8px;
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 10px;
-    }
-
-    .status-badge {
-      display: inline-block;
-      font-size: 12px;
-      font-weight: 500;
-      color: var(--accent-color);
-      background-color: var(--badge-bg);
-      padding: 2px 8px;
-      border-radius: 3px;
-      border: 1px solid var(--border-color);
-    }
-
-    details.abstract-box {
-      margin-top: 8px;
-      font-size: 14.5px;
-    }
-
-    details.abstract-box summary {
-      cursor: pointer;
-      color: var(--accent-color);
-      font-weight: 500;
-      font-size: 14px;
-      display: inline-block;
-      user-select: none;
-    }
-
-    details.abstract-box summary:hover {
-      text-decoration: underline;
-    }
-
-    details.abstract-box p {
-      margin-top: 10px;
-      padding-left: 14px;
-      border-left: 2px solid var(--border-color);
-      color: var(--text-body);
-      line-height: 1.6;
-    }
-
-    /* Short Notes / Expandable Posts */
-    .notes-list {
-      display: flex;
-      flex-direction: column;
-      gap: 18px;
-    }
-
-    details.note-item {
-      border-bottom: 1px solid #f3f4f6;
-      padding-bottom: 18px;
-    }
-
-    details.note-item:last-child {
-      border-bottom: none;
-      padding-bottom: 0;
-    }
-
-    details.note-item summary {
-      cursor: pointer;
-      list-style: none;
-      display: flex;
-      justify-content: space-between;
-      align-items: baseline;
-      gap: 16px;
-      font-size: 15.5px;
-      font-weight: 600;
-      color: var(--text-primary);
-    }
-
-    details.note-item summary::-webkit-details-marker {
-      display: none;
-    }
-
-    details.note-item summary:hover .note-title {
-      color: var(--accent-color);
-      text-decoration: underline;
-      text-underline-offset: 3px;
-    }
-
-    .note-date {
-      font-size: 13.5px;
-      font-weight: 400;
-      color: var(--text-muted);
-      white-space: nowrap;
-      font-variant-numeric: tabular-nums;
-    }
-
-    .note-body {
-      margin-top: 12px;
-      padding-left: 14px;
-      border-left: 2px solid var(--border-color);
-      font-size: 15px;
-      color: var(--text-body);
-      line-height: 1.65;
-    }
-
-    .note-body p {
-      margin-bottom: 12px;
-      text-indent: 1.5rem;
-    }
-
-    .note-body p:last-child {
-      margin-bottom: 0;
-    }
-
-    /* Chronological Entries (Education & Experience) */
-    .edu-summary {
-      font-size: 15px;
-      color: var(--text-body);
-      margin-bottom: 18px;
-    }
-
-    .entry-list {
-      display: flex;
-      flex-direction: column;
-      gap: 18px;
-    }
-
-    .entry-item {
-      display: grid;
-      grid-template-columns: 145px 1fr;
-      gap: 16px;
-      align-items: baseline;
-    }
-
-    .entry-period {
-      font-size: 14px;
-      color: var(--text-muted);
-      font-variant-numeric: tabular-nums;
-    }
-
-    .entry-content .entry-subtitle {
-      font-size: 15px;
-      color: var(--text-body);
-      margin-top: 2px;
-    }
-
-    /* Footer */
-    footer {
-      max-width: var(--max-width);
-      margin: 0 auto;
-      padding: 24px 24px 48px;
-      border-top: 1px solid var(--border-color);
-      font-size: 13.5px;
-      color: var(--text-muted);
-      display: flex;
-      justify-content: space-between;
-      flex-wrap: wrap;
-      gap: 12px;
-    }
-
-/* Responsive Design */
-@media (max-width: 640px) {
-.nav-container {
-flex-direction: column;
-align-items: flex-start;
-gap: 10px;
-}
-.nav-right {
-width: 100%;
-justify-content: space-between;
-gap: 12px;
-}
-.nav-links {
-gap: 12px;
-font-size: 13px;
-}
-.container {
-padding: 40px 20px 56px;
-}
-.profile-header h1 {
-font-size: 28px;
-}
-.interests-list {
-grid-template-columns: 1fr;
-}
-.entry-item {
-grid-template-columns: 1fr;
-gap: 4px;
-}
-details.note-item summary {
-flex-direction: column;
-gap: 2px;
-}
-}
-
-
-Murodjon Yöldoşev
-• Ilmiy yönalişlar
-• Tadqiqotlar
-• Qaydlar
-• Ta’lim
-• Mehnat faoliyati
-EN
-
-
-MY
-Murodjon Yöldoşev
-Iqtisodçi, Marketolog
-Elektron poçta
-•
-Google Scholar
-•
-ORCID
-•
-Telegram
-
-Ilmiy qiziqişlar
-• Marketing va strategik marketing
-• Raqamli iqtisodiyot va raqamli marketing
-• Marketingda AI
-• AI va inson yaratgan reklamada autentiklik va işonç
-Tadqiqotlar va naşrlar
-Tayyorlanayotgan ilmiy işlar
-Sun’iy intellekt va inson yaratgan reklamaga istemolçi munosabati: autentiklik va işonçning roli
-
-
-Murodjon Yöldoşev
-Tayyorlanmoqda
-
-
-Annotatsiya
-Uşbu tadqiqot sun’iy intellekt yaratgan reklama kontenti va inson tomonidan yaratilgan reklamaga istemolçilarning munosabatini örganadi. Unda reklama autentikligi va istemolçi işonçining reklama munosabati hamda xarid niyatiga ta’sir mexanizmlari tahlil qilinadi.
-Qaydlar va qisqa maqolalar
-Nazorat har doim ham rivojlanişga olib kelmaydi: muvozanatni topiş muhim
-Dekabr 2026
-
-Qaysi soha ustidan nazorat kuçaysa, aynan öşa soha erkin harakat qiliş imkoniyatidan mahrum böladi. Turli yönalişlar böyiça alohida vazirliklarning mavjudligi ham baʼzan bu sohalarning rivojlanişini çeklab, “kislorod şilangi” qisilganidek taʼsir qiladi.
-Misol uçun, maktablarda öquvçilarning davomati va intizomini nazorat qiliş uçun Milliy gvardiya xodimlari biriktirildi. Natijada, taʼlim jarayonining asosiy eʼtibori bolalarga sifatli bilim berişga emas, balki davomat, maktab formasi, soç turmagi va intizomiy çoralarga qaratildi. Xuddi şunday, oliygohlarda ham kredit-modul tizimi joriy etilişi bilan taʼlim sifatiga emas, balki davomat, forma, soç-soqol va taşqi tartib-qoidalarga haddan taşqari eʼtibor berila boşlandi. Bu esa tizimni rivojlantirişdan köra, nazoratni kuçaytirişga, taʼlim sifatini esa pasaytirişga xizmat qilib qoldi.
-Şuningdek, haydovçilarning tezligini nazorat qiliş ham "davlat nazorati"ga ötib, radarlar va qoidabuzarlarni aniqlovçi kameralar avval tartibni saqlaşga xizmat qilgan bölsa, hozirda asosan jarima yoziş mexanizmiga aylanib bormoqda.
-Davlat barça sohalarni birdek nazorat qila olmaydi, çunki bu tizim murakkabligi va resurslarning çeklanganligi bilan boğliq. Şu sababli, aynan davlat nazoratidagi sohalarning rivojlanişi qiyinlaşişi tabiiy holatga aylanadi.
-Xususiy sektorning rivojlanişi esa, aksinça, nazoratning kamayişi bilan boğliq. Erkin raqobat, innovatsiyalar va bozor talabiga moslaşiş imkoniyati aynan xususiy taşabbuskorlik orqali yuzaga çiqadi. Şu bois, strategik ahamiyatga ega bölgan bir-ikki asosiy sohani nazoratda uşlab, qolgan sektorlarni erkinlikka çiqariş muhim.
-Ayni paytda mamlakatimizda bosqiçma-bosqiç islohotlar amalga oşirilmoqda. Maqsad – iqtisodiyotning strategik tarmoqlarini nazorat qiliş bilan birga, boşqa sohalarda tadbirkorlik va innovatsiyalar uçun erkin muhit yaratiş.
-Biz musobaqada(emas)miz!
-Dekabr 2026
-
-Instagram bugun bizni bor hayotimizdan qoniqmaslikka, doimo nimadir yetişmayotgandek yaşaşga undayotgandek. Boşqalarning hayotiga qarab, özimizdagi bor neʼmatlarning qadrini unutmoqdamiz.
-Har oy yangi kiyim olmaslik, eng sönggi rusumdagi telefondan foydalanmaslik – bu mutlaqo normal. Afsuski, jamiyatda insonni bilimi va dunyoqaraşiga emas, kiyimi va moddiy imkoniyatlariga qarab baholaş kuçaymoqda.
-Menimça, insonning qadri uning mol-mulki bilan ölçanmaydi.
-Haqiqiy erkinlik – boşqalarga öxşaşga urinmasdan, boriga şukr qilib, oddiy yaşaşdan uyalmaslikdir.
-Ta’lim
-Ma’lumoti — oliy; mutaxassisligi — iqtisodçi.
-Magistratura
-
-Osiyo Xalqaro Universiteti
-Iqtisodiyot (tarmoqlar va sohalar böyiça)
-
-Bakalavr
-
-Navoiy davlat konçilik va texnologiyalar universiteti
-Iqtisodiyot (tarmoqlar va sohalar böyiça)
-
-
-Mehnat faoliyati
-
-
-Hozirgi vaqtda
-
-ŞARQ Universiteti
-Matbuot kotibi / Media menejer
-
-Avvalgi faoliyat
-
-Navoiy şahar hokimligi Axborot xizmati
-Matbuot kotibi yordamçisi
-
-
-© 2026 Murodjon Yöldoşev
-Oxirgi yangilaniş: Dekabr 2026
-const translations = {
-en: {
-pageTitle: "Murodjon Yuldoshev — Economist, Marketer",
-pageDesc: "Personal webpage of Murodjon Yuldoshev. Economist, Marketer. Research focuses on marketing, digital economy, and AI.",
-brandName: "Murodjon Yuldoshev",
-navResearch: "Research",
-navPublications: "Publications",
-navNotes: "Notes",
-navEducation: "Education",
-navExperience: "Experience",
-fullName: "Murodjon Yuldoshev",
-affiliation: "Economist, Marketer",
-linkEmail: "Email",
-secResearch: "Research Interests",
-int1: "Marketing & Strategic Marketing",
-int2: "Digital Economy & Digital Marketing",
-int3: "AI in Marketing",
-int4: "Authenticity & Trust in AI vs. Human Advertising",
-secPublications: "Research & Publications",
-groupWorking: "Working Papers & Ongoing Research",
-paperTitle: "Consumer Responses to AI-Generated and Human-Created Advertising: The Role of Authenticity and Trust",
-paperAuthor: "Murodjon Yuldoshev",
-paperStatus: "In Progress",
-abstractLabel: "Abstract",
-paperAbstract: "This ongoing study investigates consumer perceptions and behavioral responses toward AI-generated advertising content compared to human-created advertising, examining the roles of perceived authenticity and consumer trust in shaping attitudes and purchase intentions.",
-secNotes: "Notes & Short Essays",
-note1Title: "Control Does Not Always Bring Development: Finding the Right Balance",
-note1Date: "December 2026",
-note1P1: "Whenever control over a sector tightens, that very field loses room for free movement. Separate ministries across many directions can sometimes constrain development, acting much like a pinched oxygen line.",
-note1P2: "For example, National Guard personnel were assigned to monitor student attendance and discipline in schools. As a result, attention in education shifted away from quality instruction toward attendance, school uniform, hairstyle, and disciplinary measures. Similarly, with the credit-module system in higher education, excessive focus has often fallen on attendance, dress code, grooming, and outward rules rather than educational quality—strengthening oversight while weighing down quality.",
-note1P3: "Likewise, speed enforcement has become heavily centralized through state control, where speed cameras and violation detectors—once aimed primarily at order—increasingly function as penalty-collection mechanisms.",
-note1P4: "The state cannot equally micromanage every sector due to system complexity and limited resources, making slower development in tightly controlled areas a natural consequence.",
-note1P5: "Private-sector growth, by contrast, is tied to lighter control. Competition, innovation, and adaptation to market demand emerge through private initiative, which is why keeping a few core strategic sectors under oversight while opening others up matters.",
-note1P6: "Gradual reforms are underway to pair oversight of strategic economic sectors with a freer environment for entrepreneurship and innovation elsewhere.",
-note2Title: "We are (not) in a race!",
-note2Date: "December 2026",
-note2P1: "Today, Instagram seems to push us to be dissatisfied with our current lives and to live as if something is always missing. By looking at others' lives, we are forgetting the value of the blessings we already have.",
-note2P2: "Not buying new clothes every month or not using the latest phone model is completely normal. Unfortunately, judging people by their clothes and material wealth rather than their knowledge and worldview is growing in society.",
-note2P3: "In my opinion, a person's worth is not measured by their possessions.",
-note2P4: "True freedom is not trying to imitate others, being grateful for what you have, and not being ashamed of living simply.",
-secEducation: "Education",
-eduSummary: "Higher education; specialization - economist.",
-edu1Period: "Master’s Degree",
-edu1School: "Asia International University",
-edu1Degree: "Economics (by Sectors and Industries)",
-edu2Period: "Bachelor’s Degree",
-edu2School: "Navoi State University of Mining and Technologies",
-edu2Degree: "Economics (by Sectors and Industries)",
-secExperience: "Work Experience",
-exp1Period: "Current",
-exp1Org: "SHARQ University",
-exp1Role: "Press Secretary / Media Manager",
-exp2Period: "Previous",
-exp2Org: "Press Service of the Navoi City Administration",
-exp2Role: "Assistant to the Press Secretary",
-footerCopy: "© 2026 Murodjon Yuldoshev",
-footerUpdated: "Last updated: December 2026"
-}
-};
-const uzDefault = {};
-let currentLang = "uz";
-document.querySelectorAll("[data-i18n]").forEach(el => {
-uzDefault[el.getAttribute("data-i18n")] = el.textContent;
-});
-uzDefault.pageTitle = document.getElementById("page-title").textContent;
-uzDefault.pageDesc = document.getElementById("page-desc").getAttribute("content");
-function setLanguage(lang) {
-currentLang = lang;
-const btn = document.getElementById("lang-btn");
-if (lang === "en") {
-document.documentElement.lang = "en";
-document.getElementById("page-title").textContent = translations.en.pageTitle;
-document.getElementById("page-desc").setAttribute("content", translations.en.pageDesc);
-document.querySelectorAll("[data-i18n]").forEach(el => {
-const key = el.getAttribute("data-i18n");
-if (translations.en[key] !== undefined) {
-el.textContent = translations.en[key];
-}
-});
-btn.textContent = "ÖZ";
-btn.setAttribute("aria-label", "Switch language to Uzbek");
-} else {
-document.documentElement.lang = "uz";
-document.getElementById("page-title").textContent = uzDefault.pageTitle;
-document.getElementById("page-desc").setAttribute("content", uzDefault.pageDesc);
-document.querySelectorAll("[data-i18n]").forEach(el => {
-const key = el.getAttribute("data-i18n");
-if (uzDefault[key] !== undefined) {
-el.textContent = uzDefault[key];
-}
-});
-btn.textContent = "EN";
-btn.setAttribute("aria-label", "Switch language to English");
-}
-}
-document.getElementById("lang-btn").addEventListener("click", () => {
-setLanguage(currentLang === "uz" ? "en" : "uz");
-});
+    document.getElementById("lang-btn").addEventListener("click", () => {
+      setLanguage(currentLang === "uz" ? "en" : "uz");
+    });
+  </script>
+
+</body>
+</html>
